@@ -16,6 +16,7 @@ public final class InfernalWaraxeItem extends Item {
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
         if (!world.isClient && user instanceof ServerPlayerEntity serverPlayer) {
             InfernalAbilities.beginSlam(serverPlayer);
+            user.swingHand(hand);
         }
         return ActionResult.SUCCESS;
     }

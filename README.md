@@ -1,27 +1,26 @@
 # Infernal Waraxe
 
-A Minecraft Java 1.21.11 Fabric mod project for a legendary fire-forged battleaxe.
+A Minecraft Java 1.21.11 Fabric mod adding a legendary fire-forged battleaxe.
 
-## Weapon concept
+## Weapon
+- 25 attack damage and 1.6 attack speed.
+- Custom 3D axe model with a long haft, dark metal head, and crimson/ember pixel texture.
+- Repeated upward boosts while held, stopping below the dimension build ceiling.
+- Right-click to dive toward the ground and release an expanding 18-block shockwave.
+- The shockwave defeats mobs it reaches, throws fiery particles, and never edits or destroys blocks.
+- Melee hits disable an actively raised player shield before the normal hit is processed.
 
-- 25 attack damage and 1.6 attack speed (combat attribute implementation still to be completed and tested).
-- Long, spear-length wooden haft; black double-headed axe head with crimson and ember-orange accents.
-- Repeated aerial leaps while held, stopping below the world's build ceiling.
-- Right-click slam and an entity-only shockwave intended to defeat nearby mobs without breaking blocks.
-- Shield-piercing attacks and shield disable are planned; this initial scaffold does not yet implement the required combat mixin.
+## Crafting
+The weapon recipe uses netherite, blaze rods, a magma block and a netherite sword. It is also listed in the Combat creative tab.
 
 ## Build
-
-Requires Java 21, Gradle, Fabric Loom, Fabric Loader and Fabric API for Minecraft 1.21.11.
+Use Java 21 and Gradle with Fabric Loom, Fabric Loader and Fabric API for Minecraft 1.21.11.
 
 ```sh
 gradle build
 ```
 
-The JAR should appear in `build/libs/`.
+The mod JAR is output to `build/libs/`.
 
-## Current development status
-
-This is an initial source scaffold, not a tested or release-ready mod. Dependency versions and Yarn names need verification against the current Fabric 1.21.11 toolchain. The in-game item texture PNG, custom 3D model, client slam animation, accurate delayed ground-impact timing, combat attributes, shield bypass mixin, and multiplayer/gameplay tests remain to be completed.
-
-The SVG in `artwork/` is concept artwork and is not used as the Minecraft item texture.
+## Testing status
+The implementation and assets are committed, but a clean Gradle build and in-game test still need to be run against the exact Minecraft 1.21.11 Fabric installation. The shockwave uses entity-only damage; it does not break blocks.

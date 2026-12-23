@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["NBN", "BMB", " S "],
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "B": "minecraft:blaze_rod",
+    "M": "minecraft:magma_block",
+    "S": "minecraft:netherite_sword"
+  },
+  "result": {"id": "infernalwaraxe:infernal_waraxe", "count": 1}
+}

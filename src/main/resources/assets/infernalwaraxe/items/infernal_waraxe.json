@@ -1,6 +1,3 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "infernalwaraxe:item/infernal_waraxe"
-  }
+  "model": {"type": "minecraft:model", "model": "infernalwaraxe:item/infernal_waraxe"}
 }

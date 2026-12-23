@@ -2,34 +2,55 @@ package com.infernalwaraxe;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.component.type.AttributeModifiersComponent;
+import net.minecraft.entity.attribute.AttributeModifierSlot;
+import net.minecraft.entity.attribute.EntityAttributeModifier;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
-import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 
 public final class InfernalWaraxeMod implements ModInitializer {
     public static final String MOD_ID = "infernalwaraxe";
+    private static final Identifier DAMAGE_ID = Identifier.of(MOD_ID, "waraxe_damage");
+    private static final Identifier SPEED_ID = Identifier.of(MOD_ID, "waraxe_speed");
+
     public static final Item INFERNAL_WARAXE = Registry.register(
         Registries.ITEM,
         Identifier.of(MOD_ID, "infernal_waraxe"),
-        new InfernalWaraxeItem(new Item.Settings().maxCount(1))
+        new InfernalWaraxeItem(new Item.Settings()
+            .maxCount(1)
+            .fireproof()
+            .attributeModifiers(AttributeModifiersComponent.builder()
+                .add(EntityAttributes.ATTACK_DAMAGE,
+                    new EntityAttributeModifier(DAMAGE_ID, 24.0, EntityAttributeModifier.Operation.ADD_VALUE),
+                    AttributeModifierSlot.MAINHAND)
+                .add(EntityAttributes.ATTACK_SPEED,
+                    new EntityAttributeModifier(SPEED_ID, -2.4, EntityAttributeModifier.Operation.ADD_VALUE),
+                    AttributeModifierSlot.MAINHAND)
+                .build())
+        )
     );
 
     @Override
     public void onInitialize() {
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> entries.add(INFERNAL_WARAXE));
         ServerTickEvents.END_SERVER_TICK.register(InfernalAbilities::tick);
-        UseItemCallback.EVENT.register((player, world, hand) -> {
-            if (hand != Hand.MAIN_HAND || !player.getStackInHand(hand).isOf(INFERNAL_WARAXE)) {
-                return ActionResult.PASS;
+        AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+            if (!world.isClient
+                && hand == net.minecraft.util.Hand.MAIN_HAND
+                && player.getMainHandStack().isOf(INFERNAL_WARAXE)
+                && entity instanceof PlayerEntity defender
+                && defender.isBlocking()) {
+                defender.disableShield();
             }
-            if (!world.isClient && player instanceof ServerPlayerEntity serverPlayer) {
-                InfernalAbilities.slam(serverPlayer);
-            }
-            return ActionResult.SUCCESS;
+            return ActionResult.PASS;
         });
     }
 }
